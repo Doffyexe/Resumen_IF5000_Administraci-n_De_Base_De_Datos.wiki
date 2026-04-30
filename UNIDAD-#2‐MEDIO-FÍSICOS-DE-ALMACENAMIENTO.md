@@ -307,5 +307,80 @@ Las máquinas virtuales tienen **menor rendimiento** que un sistema instalado di
 👉 Pero = requiere buen hardware + gestión cuidadosa
 
 ---
+# 🐳 Implementaciones para Entornos de Producción (Docker)
+---
 
- 
+## 🐳 Docker
+
+**Docker** es una herramienta de código abierto que permite empaquetar una aplicación junto con todas sus dependencias dentro de un **contenedor** 📦.
+
+Esto utiliza una forma de virtualización llamada **virtualización por contenedores**, donde:
+
+- Las aplicaciones están **aisladas entre sí** 🔒  
+- Comparten el mismo sistema operativo base 🧠  
+
+📌 **Idea clave:**  
+Un contenedor incluye todo lo necesario para que la aplicación funcione en cualquier entorno.
+
+📌 **Analogía:**  
+Un contenedor es como una **caja cerrada 📦** con todo lo que necesita una app para funcionar, sin importar dónde la abras.
+
+---
+
+## ⚙️ Características de Docker
+
+- 📦 **Encapsulamiento**  
+  Incluye todo lo necesario: código, librerías, configuraciones, etc.
+
+- 🧪 **Ideal para testing**  
+  Crear y eliminar contenedores es rápido y sencillo.
+
+- ⚡ **Ligero y eficiente**  
+  Permite ejecutar múltiples contenedores en una sola máquina.
+
+- 🌍 **Portabilidad**  
+  Un mismo contenedor puede ejecutarse en diferentes entornos sin cambios.
+
+📌 **Corrección importante:**  
+Docker **sí funciona en Windows**, pero mediante:
+- 🪟 Docker Desktop (usa virtualización interna o WSL)  
+- 🐧 Nativamente funciona mejor en Linux
+
+---
+
+## ❓ ¿Un contenedor es lo mismo que una máquina virtual?
+
+❌ **No son lo mismo**, aunque se parecen.
+
+### 🆚 Diferencias clave:
+
+| Característica | 🐳 Contenedor | 🖥️ Máquina Virtual |
+|--------------|-------------|------------------|
+| Sistema operativo | Comparte el del host | Tiene su propio SO |
+| Consumo de recursos | Bajo ⚡ | Alto 💸 |
+| Velocidad | Muy rápida 🚀 | Más lenta |
+| Tamaño | Ligero 📦 | Pesado 🧱 |
+
+📌 **Explicación sencilla:**  
+- 🐳 Contenedor → usa el sistema operativo del servidor  
+- 🖥️ VM → simula una computadora completa  
+
+📌 **Analogía:**
+
+- 🐳 Contenedor = usar apps dentro del mismo celular 📱  
+- 🖥️ Máquina virtual = tener varios celulares dentro de uno 📱📱📱
+
+---
+
+## 🖼️ Representación visual
+
+![Docker vs VM](https://github.com/user-attachments/assets/48f2644d-54f4-4ed1-b914-da6c5bed8a1d)
+
+---
+
+💡 **Tip para examen:**
+
+👉 Docker = rapidez + portabilidad + bajo consumo  
+👉 VM = mayor aislamiento pero más pesada
+
+---
