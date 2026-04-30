@@ -143,6 +143,7 @@ Los M.2 con **PCIe (NVMe)** son los más rápidos actualmente.
 ---
 <img width="1182" height="564" alt="image" src="https://github.com/user-attachments/assets/97006b4d-a491-43cd-b3f2-b67f85d996d2" />
 <img width="1132" height="494" alt="image" src="https://github.com/user-attachments/assets/3e5a1eb2-a85b-4a02-8d0d-7fa60c32bf22" />
+
 ---
 ## 🌐 Tecnologías de almacenamiento en red
 
@@ -218,6 +219,92 @@ Un servidor de archivos en una oficina donde todos guardan documentos 📂
 ![SAN vs NAS](https://github.com/user-attachments/assets/83a89459-7cfc-4426-9d89-f8b1eba2c3e3)
 
 ![Comparación SAN y NAS](https://github.com/user-attachments/assets/81420f23-de8e-46e4-b511-77b199786e62)
+
+---
+# 🏭 Implementación de Entornos de Producción
+---
+
+## 🖥️ Virtualización
+
+La **virtualización** consiste en crear múltiples entornos virtuales dentro de un mismo servidor físico 🧠💻.
+
+Se basa en:
+
+- 🧱 **Hardware (Servidor físico)**
+- 🧑‍💻 **Sistema operativo "Host" (Anfitrión)**  
+  Es el sistema principal que controla el hardware.
+- 🧩 **Máquinas virtuales (VM)**  
+  Simulan computadoras completas.
+- 👤 **Sistema operativo "Guest" (Huésped)**  
+  Es el sistema que corre dentro de la máquina virtual.
+
+📌 **Idea clave:**  
+Un solo equipo físico puede comportarse como **varias computadoras independientes**.
+
+📌 **Analogía:**  
+Es como tener varias computadoras dentro de una sola 🖥️➡️🖥️🖥️🖥️
+
+---
+
+## ❓ ¿Por qué no instalar dos sistemas operativos directamente?
+
+Si instalas dos sistemas operativos (dual boot):
+
+- 🔄 Debes reiniciar el equipo cada vez que cambias de sistema.
+
+Con virtualización:
+
+- 🪟 Puedes cambiar entre sistemas como si fueran ventanas o pestañas.
+
+⚠️ **Importante:**  
+Las máquinas virtuales tienen **menor rendimiento** que un sistema instalado directamente, porque comparten recursos.
+
+---
+
+## ✅ Ventajas de la virtualización
+
+- 📦 **Consolidación de recursos**  
+  Permite integrar sistemas, bases de datos y aplicaciones en un solo servidor.
+
+- 💡 **Menor consumo de energía**  
+  Reduce la cantidad de servidores físicos necesarios.
+
+- 🏢 **Ahorro de espacio**  
+  Menos hardware físico en centros de datos.
+
+- 🔐 **Recuperación ante desastres**  
+  Facilita backups, snapshots y restauración rápida.
+
+- 🧪 **Aislamiento**  
+  Si una máquina virtual falla, no afecta a las demás.
+
+- 📋 **Clonación y copias de seguridad**  
+  Se pueden duplicar máquinas fácilmente o crear snapshots.
+
+---
+
+## ❌ Desventajas de la virtualización
+
+- ⚠️ **Dependencia de un solo equipo físico**  
+  Si el servidor falla, todas las máquinas virtuales pueden verse afectadas.
+
+- 🔧 **Requisitos de hardware**  
+  Necesita equipos potentes (CPU, RAM, almacenamiento).
+
+- 💸 **Costo inicial elevado**  
+  El hardware adecuado puede ser caro.
+
+- 📉 **Distribución de recursos**  
+  A más máquinas virtuales:
+  - Menos recursos disponibles para cada una  
+  - Mayor complejidad en administración y seguridad  
+
+---
+
+💡 **Tip para examen:**
+
+👉 Virtualización = eficiencia + flexibilidad  
+👉 Pero = requiere buen hardware + gestión cuidadosa
 
 ---
 
