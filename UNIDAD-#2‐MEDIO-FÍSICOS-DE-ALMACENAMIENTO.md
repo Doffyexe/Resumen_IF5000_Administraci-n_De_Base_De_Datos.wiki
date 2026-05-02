@@ -384,3 +384,119 @@ Docker **sí funciona en Windows**, pero mediante:
 👉 VM = mayor aislamiento pero más pesada
 
 ---
+# 🛡️ Esquemas de Contingencia y Redundancia (RAID)
+---
+
+## 💽 ¿Qué es RAID?
+
+RAID (**Redundant Array of Independent Disks**) es una técnica que permite usar **varios discos duros como si fueran uno solo** 🧠💾.
+
+🎯 **Objetivos principales:**
+
+- 🔐 **Proteger los datos** (tolerancia a fallos)
+- ⚡ **Mejorar el rendimiento** (lectura/escritura)
+
+---
+
+## ❓ ¿En qué consiste?
+
+Se crea un **volumen lógico único** a partir de varios discos físicos.
+
+📌 Esto permite:
+
+- 🔁 **Redundancia de datos** → (Mirroring = copia espejo)
+- ⚡ **Mayor velocidad** → (Disk Striping = dividir datos)
+
+---
+
+## ⚙️ Funcionamiento
+
+- 💽 La máquina tiene varios discos físicos  
+- 🧠 El sistema operativo los ve como **una sola unidad lógica**  
+- 🎛️ Se usa una **controladora RAID**:
+  - 🧑‍💻 Software (más barato)
+  - 🧩 Hardware (más eficiente)
+
+---
+
+## 🧩 Tipos de RAID
+
+---
+
+### ⚡ RAID 0 (Striping)
+
+- 📖 **Cómo funciona:**  
+  Divide los datos entre varios discos.
+
+- 🚀 **Ventajas:**
+  - Muy alta velocidad
+  - Mayor capacidad total
+
+- ❌ **Desventajas:**
+  - Sin redundancia  
+  - Si falla un disco → 💥 se pierde toda la información
+
+📌 **Idea clave:**  
+Más rápido, pero más riesgoso.
+
+---
+
+### 🪞 RAID 1 (Mirroring)
+
+- 📖 **Cómo funciona:**  
+  Duplica los datos en dos discos (espejo).
+
+- 🔐 **Ventajas:**
+  - Alta seguridad de datos  
+  - Si un disco falla, el otro sigue funcionando
+
+- ❌ **Desventajas:**
+  - Usa el doble de espacio  
+  - No mejora mucho la velocidad de escritura
+
+📌 **Idea clave:**  
+Más seguro, pero menos eficiente en espacio.
+
+---
+
+### ⚖️ RAID 5 (Striping + Paridad)
+
+- 📖 **Cómo funciona:**  
+  Divide los datos entre varios discos y agrega **paridad** (información de recuperación).
+
+- 🔢 **Requiere mínimo:** 3 discos
+
+- 🚀 **Ventajas:**
+  - Buen equilibrio entre velocidad y seguridad  
+  - Permite recuperar datos si falla **1 disco**
+
+- ❌ **Desventajas:**
+  - Escritura más lenta (por cálculo de paridad)  
+  - Si fallan 2 discos → 💥 pérdida de datos  
+  - Reconstrucción puede ser lenta
+
+📌 **importante:**  
+RAID 5 **usa un disco exclusivo para backup**,  
+
+📌 **Idea clave:**  
+Equilibrio entre rendimiento, capacidad y seguridad.
+
+---
+
+## 🧠 Resumen rápido
+
+| RAID | Velocidad | Seguridad | Capacidad | Uso típico |
+|------|----------|----------|----------|-----------|
+| 0 ⚡ | Muy alta 🚀 | Nula ❌ | Alta | Gaming / rendimiento |
+| 1 🪞 | Media ⚖️ | Alta 🔐 | Baja | Datos críticos |
+| 5 ⚖️ | Alta 🚀 | Media 🔐 | Media | Empresas |
+
+---
+
+💡 **Tip para examen:**
+
+- RAID 0 → rapidez ⚡  
+- RAID 1 → seguridad 🔐  
+- RAID 5 → equilibrio ⚖️  
+
+---
