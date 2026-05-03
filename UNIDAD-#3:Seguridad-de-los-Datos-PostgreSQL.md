@@ -411,5 +411,7 @@ Indica quién **otorga los permisos**.
 👉 TRIGGER = automatización  
 
 ---
+#Tutoria de Joshua
+https://drive.google.com/file/d/1AAcc6CEjxWwNqh9mBMvR62MrmyE6N84g/view
 
 
