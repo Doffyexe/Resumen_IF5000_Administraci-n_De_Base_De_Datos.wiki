@@ -51,6 +51,8 @@ REVOKE CREATE ON SCHEMA public FROM PUBLIC;
 --    (reemplaza 'nombre_bd' con el nombre real de tu base de datos)
 REVOKE CONNECT ON DATABASE nombre_bd FROM PUBLIC;
 ```
+`REVOKE ALL ON DATABASE mydatabase FROM PUBLIC;
+`
 
 > **Nota:** Después de esto, ningún usuario podrá conectarse a la BD a menos que se le otorgue explícitamente el permiso `CONNECT`.
 
