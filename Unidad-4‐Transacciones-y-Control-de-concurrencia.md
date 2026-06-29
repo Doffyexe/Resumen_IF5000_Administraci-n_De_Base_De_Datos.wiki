@@ -235,7 +235,7 @@ COMMIT;                                       -- o ROLLBACK; si te equivocaste
 
 **12. En el "muro de cristal" (aislamiento), si la Sesión 1 hace `UPDATE` sin COMMIT y la Sesión 2 consulta la tabla, la Sesión 2 ve:**
 - [ ] A) El valor ya modificado
-- [ ] B) El valor original (los cambios aún no son visibles)
+- [ ] B) El valor original 
 - [ ] C) Un error
 - [ ] D) La tabla vacía
 
@@ -264,7 +264,7 @@ COMMIT;                                       -- o ROLLBACK; si te equivocaste
 - [ ] D) Nada se guarda
 
 **17. Por defecto, PostgreSQL opera en modo:**
-- [ ] A) Autocommit (cada sentencia se guarda inmediatamente)
+- [ ] A) Autocommit 
 - [ ] B) Transacción manual obligatoria
 - [ ] C) Solo lectura
 - [ ] D) Sin commit
@@ -300,7 +300,7 @@ COMMIT;                                       -- o ROLLBACK; si te equivocaste
 - [ ] D) Bloquea a todos los usuarios
 
 **23. En pgAdmin 4, el autocommit se controla a nivel de:**
-- [ ] A) La ventana de consultas (Query Tool)
+- [ ] A) La ventana de consultas 
 - [ ] B) El sistema operativo
 - [ ] C) Cada tabla individual
 - [ ] D) El archivo de configuración del servidor
@@ -373,7 +373,7 @@ COMMIT;                                       -- o ROLLBACK; si te equivocaste
 
 **35. En el caso bancario, el comando `GRANT SELECT, INSERT ON cuentas TO a_cortes;` indica que el usuario a_cortes:**
 - [ ] A) Es superusuario
-- [ ] B) Puede leer e insertar en la tabla cuentas, pero no actualizar ni borrar
+- [ ] B) Puede leer e insertar en la tabla cuentas
 - [ ] C) Puede hacer cualquier cosa
 - [ ] D) No tiene ningún permiso
 
