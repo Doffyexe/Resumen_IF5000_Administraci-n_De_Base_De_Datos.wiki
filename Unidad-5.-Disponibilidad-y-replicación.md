@@ -228,320 +228,269 @@ ya rotados.                  sin esperar a llenar          granulares, basados
 ---
 ---
 
-# 📝 Cuestionario de Autoevaluación
-### Estilo examen de certificación — Selección única (marque con X)
+# PARTE 2 · Cuestionario tipo certificación
+## Alta Disponibilidad y Replicación en PostgreSQL
 
-> Instrucciones: seleccione la opción correcta marcando con una **X** dentro de los corchetes `[ ]`. Cada pregunta tiene una sola respuesta correcta.
+> **Instrucciones:** marca con una **`X`** una sola opción por pregunta. Las respuestas están en la *Clave de respuestas* al final. Responde primero, corrige después.
+
+**1. ¿Cuál es el propósito principal de la Alta Disponibilidad (HA) en PostgreSQL?**
+- [ ] A) Reducir el tamaño de las bases de datos
+- [ ] B) Garantizar la continuidad del negocio en momentos de crisis
+- [ ] C) Aumentar la velocidad de las consultas SELECT
+- [ ] D) Eliminar la necesidad de copias de seguridad
+
+**2. ¿Qué porcentaje de disponibilidad anual se menciona como meta estándar de la industria?**
+- [ ] A) 90.0%
+- [ ] B) 95.5%
+- [ ] C) 99.9%
+- [ ] D) 100%
+
+**3. ¿Qué significa DML?**
+- [ ] A) Data Management Language
+- [ ] B) Data Manipulation Language / Lenguaje de Manipulación de Datos
+- [ ] C) Database Master Log
+- [ ] D) Direct Memory Load
+
+**4. ¿Cuáles son las tres operaciones DML que se replican entre bases de datos?**
+- [ ] A) SELECT, JOIN, WHERE
+- [ ] B) CREATE, ALTER, DROP
+- [ ] C) INSERT, UPDATE, DELETE
+- [ ] D) COMMIT, ROLLBACK, SAVEPOINT
+
+**5. ¿Qué significa la sigla WAL?**
+- [ ] A) Write-Ahead-Log
+- [ ] B) Weekly Archive Log
+- [ ] C) Web Application Layer
+- [ ] D) Write-After-Load
+
+**6. ¿Cuál es el tamaño por defecto de un fichero WAL en PostgreSQL?**
+- [ ] A) 8 MB
+- [ ] B) 16 MB
+- [ ] C) 32 MB
+- [ ] D) 64 MB
+
+**7. El proceso de reparación automática de inconsistencias tras una caída súbita del servidor se denomina:**
+- [ ] A) ROLLBACK
+- [ ] B) VACUUM
+- [ ] C) REDO (recuperación progresiva)
+- [ ] D) CHECKPOINT forzado
+
+**8. ¿Para qué sirve el archivado de ficheros WAL, además de servir de base para la replicación?**
+- [ ] A) Para comprimir la base de datos
+- [ ] B) Para PITR (Point in Time Recovery)
+- [ ] C) Para generar reportes analíticos
+- [ ] D) Para indexar tablas automáticamente
+
+**9. En un esquema de almacenamiento compartido para HA:**
+- [ ] A) Cada servidor tiene su propio disco independiente
+- [ ] B) Dos equipos comparten el mismo disco físico
+- [ ] C) Solo se usa en replicación lógica
+- [ ] D) Requiere replicación multi-maestro obligatoriamente
+
+**10. ¿Cuál es el "estándar de la industria" para lograr redundancia operativa según el material?**
+- [ ] A) Almacenamiento compartido únicamente
+- [ ] B) Replicación (transmisión de operaciones DML)
+- [ ] C) Copias de seguridad manuales diarias
+- [ ] D) Uso exclusivo de RAID en disco
+
+**11. En una topología Maestro–Esclavo:**
+- [ ] A) Todos los nodos pueden escribir simultáneamente
+- [ ] B) Solo el nodo maestro procesa escrituras; el esclavo replica
+- [ ] C) No existe redundancia de datos
+- [ ] D) Se requiere un tercer nodo obligatorio
+
+**12. En una topología Multi-Maestro:**
+- [ ] A) Solo un nodo puede recibir consultas de lectura
+- [ ] B) Varios nodos pueden escribir y se sincronizan entre sí
+- [ ] C) Es idéntica a Maestro-Esclavo
+- [ ] D) No es compatible con PostgreSQL
+
+**13. En la replicación asíncrona, el maestro:**
+- [ ] A) Espera siempre el acuse de recibo del esclavo antes del COMMIT
+- [ ] B) No espera el acuse de recibo del esclavo
+- [ ] C) Bloquea todas las escrituras hasta sincronizar
+- [ ] D) Nunca permite pérdida de datos
+
+**14. ¿Cuál es la principal ventaja de la replicación síncrona?**
+- [ ] A) Máximo rendimiento de escritura
+- [ ] B) Menor uso de red
+- [ ] C) Consistencia absoluta: los datos están 100% sincronizados
+- [ ] D) No requiere configuración de red
+
+**15. ¿Cuál es el principal riesgo de la replicación síncrona?**
+- [ ] A) Pérdida garantizada de datos
+- [ ] B) Depende críticamente de la latencia y estabilidad de la red
+- [ ] C) No permite hacer backups
+- [ ] D) Es incompatible con Hot Standby
+
+**16. ¿Desde qué versión de PostgreSQL está disponible el modo síncrono de Streaming Replication?**
+- [ ] A) PostgreSQL 8.4
+- [ ] B) PostgreSQL 9.0
+- [ ] C) PostgreSQL 9.1
+- [ ] D) PostgreSQL 10
+
+**17. ¿Desde qué versión de PostgreSQL se introdujo Streaming Replication?**
+- [ ] A) PostgreSQL 8.0
+- [ ] B) PostgreSQL 9.0
+- [ ] C) PostgreSQL 9.5
+- [ ] D) PostgreSQL 11
+
+**18. La técnica de "Archivado Continuo" también se conoce como:**
+- [ ] A) Hot Standby
+- [ ] B) WAL Shipping
+- [ ] C) Logical Replication
+- [ ] D) Multi-Master Sync
+
+**19. ¿Cuál es el principal inconveniente del Archivado Continuo (WAL Shipping)?**
+- [ ] A) No permite recuperación PITR
+- [ ] B) El tiempo de pérdida de datos por rotación y transmisión del fichero
+- [ ] C) Requiere replicación lógica obligatoriamente
+- [ ] D) No es compatible con Hot Standby
+
+**20. ¿Cuáles son los dos modos de enviar ficheros WAL en el Archivado Continuo?**
+- [ ] A) Trigger y Vacuum
+- [ ] B) Directorio común (WAL Archiving) y a través de la red (Streaming)
+- [ ] C) Publish y Subscribe
+- [ ] D) Síncrono y Multi-Maestro
+
+**21. ¿Qué mecanismo de transferencia usa Streaming Replication para enviar los cambios?**
+- [ ] A) Transferencia de ficheros WAL completos una vez rotados
+- [ ] B) Transferencia de registros WAL "al vuelo", sin esperar a llenar el bloque
+- [ ] C) Copia manual mediante rsync cada 24 horas
+- [ ] D) Exportación en formato CSV
+
+**22. ¿Cuál es el único inconveniente principal de Streaming Replication según el material?**
+- [ ] A) Alto overhead en el maestro
+- [ ] B) La estabilidad de la propia red (desincronización)
+- [ ] C) No soporta modo asíncrono
+- [ ] D) No es compatible con PITR
+
+**23. Si el esclavo se desconecta y el maestro recicla (sobrescribe) los WAL necesarios, ¿qué sucede?**
+- [ ] A) El esclavo se reconecta automáticamente sin problema
+- [ ] B) Es necesario hacer un backup base nuevo y restaurar desde cero
+- [ ] C) Los datos se recuperan desde la caché de la aplicación
+- [ ] D) PostgreSQL genera los WAL faltantes automáticamente
+
+**24. ¿Cuál es la "solución óptima" o "combo ganador" para minimizar la ventana de pérdida de datos?**
+- [ ] A) Usar solo Logical Replication
+- [ ] B) Combinar Streaming Replication con Archivado Continuo (WAL Shipping)
+- [ ] C) Usar solo almacenamiento compartido
+- [ ] D) Desactivar el modo Hot Standby
+
+**25. ¿Qué parámetro se activa en los servidores esclavos para permitir consultas de solo lectura?**
+- [ ] A) Read Only Mode
+- [ ] B) Hot Standby
+- [ ] C) Cold Backup
+- [ ] D) Auto Failover
+
+**26. El beneficio arquitectónico principal de Hot Standby es:**
+- [ ] A) Permitir escrituras simultáneas en todos los nodos
+- [ ] B) El balanceo de carga de consultas (SELECT) liberando al maestro
+- [ ] C) Eliminar la necesidad de replicación
+- [ ] D) Aumentar el tamaño de los ficheros WAL
+
+**27. Con Hot Standby, ¿qué tipo de operaciones puede ejecutar la aplicación en los nodos esclavos?**
+- [ ] A) INSERT y DELETE
+- [ ] B) Únicamente sentencias SELECT (solo lectura)
+- [ ] C) DROP TABLE
+- [ ] D) Cualquier operación DML
+
+**28. ¿En qué versión de PostgreSQL se implementó la Replicación Lógica (Logical Replication)?**
+- [ ] A) PostgreSQL 9.1
+- [ ] B) PostgreSQL 9.6
+- [ ] C) PostgreSQL 10
+- [ ] D) PostgreSQL 13
+
+**29. La Replicación Lógica identifica los cambios de datos principalmente en función de:**
+- [ ] A) La marca de tiempo (timestamp)
+- [ ] B) La identidad del dato (generalmente una Primary Key)
+- [ ] C) El tamaño del bloque físico
+- [ ] D) El número de conexión activa
+
+**30. A diferencia de la replicación física, la Replicación Lógica:**
+- [ ] A) Replica bloques byte por byte
+- [ ] B) Replica los cambios de una tabla específica (granularidad más fina)
+- [ ] C) Solo funciona en el mismo sistema operativo
+- [ ] D) No soporta múltiples versiones de PostgreSQL
+
+**31. El modelo "Publish and Subscribe" en Logical Replication funciona así:**
+- [ ] A) Los publishers extraen datos de los subscribers
+- [ ] B) Los suscriptores extraen datos únicamente de las publicaciones a las que están vinculados
+- [ ] C) No requiere ningún tipo de suscripción
+- [ ] D) Solo permite un único suscriptor por publicación
+
+**32. ¿Cómo se garantiza la coherencia en la Replicación Lógica?**
+- [ ] A) Aplicando los cambios en orden aleatorio
+- [ ] B) El suscriptor aplica los datos en el mismo orden que el editor (publisher)
+- [ ] C) Ignorando el orden de las transacciones
+- [ ] D) Usando únicamente triggers externos
+
+**33. ¿Cuál de las siguientes NO es una ventaja de la Replicación Lógica?**
+- [ ] A) Replicar entre diferentes versiones principales de PostgreSQL
+- [ ] B) Replicar entre distintas plataformas (Linux a Windows)
+- [ ] C) Requiere versiones y sistemas operativos idénticos
+- [ ] D) Consolidar múltiples bases de datos en una sola
+
+**34. En la Matriz Física vs. Lógica, ¿cuál es la granularidad de la replicación física?**
+- [ ] A) Nivel de fila individual
+- [ ] B) Toda la instancia completa de base de datos
+- [ ] C) Solo el esquema, sin datos
+- [ ] D) Solo índices
+
+**35. ¿Cuál herramienta externa gratuita está especializada en topologías Multi-Maestro?**
+- [ ] A) Slony
+- [ ] B) Bucardo
+- [ ] C) pgpool
+- [ ] D) Patroni
+
+**36. ¿Cuál herramienta externa gratuita está optimizada para arquitecturas Maestro-Esclavo basadas en triggers?**
+- [ ] A) Bucardo
+- [ ] B) Slony
+- [ ] C) WAL-G
+- [ ] D) Barman
+
+**37. La replicación basada en Triggers tiene como ventaja principal:**
+- [ ] A) Ser más rápida que el WAL en todos los casos
+- [ ] B) Permitir seleccionar un subconjunto de una o varias tablas para replicar
+- [ ] C) No requerir conexión de red
+- [ ] D) Ser el método nativo recomendado desde PG 10
+
+**38. ¿Cuál de las siguientes opciones corresponde a las técnicas "nativas" del ecosistema de PostgreSQL?**
+- [ ] A) Slony, Bucardo y pgAdmin
+- [ ] B) WAL Archiving/Shipping, Streaming Replication y Logical Replication
+- [ ] C) MySQL Replication y Oracle Data Guard
+- [ ] D) Backup manual y restauración por CSV
+
+**39. ¿Cuál es la consecuencia final del "ciclo fatal" de desincronización de red?**
+- [ ] A) El esclavo se actualiza automáticamente sin intervención
+- [ ] B) Se requiere un costoso reinicio creando un backup base desde cero
+- [ ] C) El maestro deja de aceptar escrituras
+- [ ] D) Se activa automáticamente el modo Multi-Maestro
+
+**40. Con la arquitectura combinada (Streaming + Archivado Continuo), si la red cae temporalmente:**
+- [ ] A) El esclavo pierde toda la información de forma irreversible
+- [ ] B) El esclavo recupera los WAL faltantes del archivo histórico al reconectarse
+- [ ] C) Es obligatorio reinstalar PostgreSQL
+- [ ] D) Se pierde automáticamente la configuración de Hot Standby
 
 ---
 
-**1.** ¿Cuál es el propósito principal de la Alta Disponibilidad (HA) en PostgreSQL?
+## Clave de respuestas
 
-[ ] a) Reducir el tamaño de las bases de datos
-[ ] b) Garantizar la continuidad del negocio en momentos de crisis
-[ ] c) Aumentar la velocidad de las consultas SELECT
-[ ] d) Eliminar la necesidad de copias de seguridad
-
-**2.** ¿Qué porcentaje de disponibilidad anual se menciona como meta estándar de la industria?
-
-[ ] a) 90.0%
-[ ] b) 95.5%
-[ ] c) 99.9%
-[ ] d) 100%
-
-**3.** ¿Qué significa DML?
-
-[ ] a) Data Management Language
-[ ] b) Data Manipulation Language / Lenguaje de Manipulación de Datos
-[ ] c) Database Master Log
-[ ] d) Direct Memory Load
-
-**4.** ¿Cuáles son las tres operaciones DML que se replican entre bases de datos?
-
-[ ] a) SELECT, JOIN, WHERE
-[ ] b) CREATE, ALTER, DROP
-[ ] c) INSERT, UPDATE, DELETE
-[ ] d) COMMIT, ROLLBACK, SAVEPOINT
-
-**5.** ¿Qué significa la sigla WAL?
-
-[ ] a) Write-Ahead-Log
-[ ] b) Weekly Archive Log
-[ ] c) Web Application Layer
-[ ] d) Write-After-Load
-
-**6.** ¿Cuál es el tamaño por defecto de un fichero WAL en PostgreSQL?
-
-[ ] a) 8 MB
-[ ] b) 16 MB
-[ ] c) 32 MB
-[ ] d) 64 MB
-
-**7.** El proceso de reparación automática de inconsistencias tras una caída súbita del servidor se denomina:
-
-[ ] a) ROLLBACK
-[ ] b) VACUUM
-[ ] c) REDO (recuperación progresiva)
-[ ] d) CHECKPOINT forzado
-
-**8.** ¿Para qué sirve el archivado de ficheros WAL, además de servir de base para la replicación?
-
-[ ] a) Para comprimir la base de datos
-[ ] b) Para PITR (Point in Time Recovery)
-[ ] c) Para generar reportes analíticos
-[ ] d) Para indexar tablas automáticamente
-
-**9.** En un esquema de almacenamiento compartido para HA:
-
-[ ] a) Cada servidor tiene su propio disco independiente
-[ ] b) Dos equipos comparten el mismo disco físico
-[ ] c) Solo se usa en replicación lógica
-[ ] d) Requiere replicación multi-maestro obligatoriamente
-
-**10.** ¿Cuál es el "estándar de la industria" para lograr redundancia operativa según el material?
-
-[ ] a) Almacenamiento compartido únicamente
-[ ] b) Replicación (transmisión de operaciones DML)
-[ ] c) Copias de seguridad manuales diarias
-[ ] d) Uso exclusivo de RAID en disco
-
-**11.** En una topología Maestro–Esclavo:
-
-[ ] a) Todos los nodos pueden escribir simultáneamente
-[ ] b) Solo el nodo maestro procesa escrituras; el esclavo replica
-[ ] c) No existe redundancia de datos
-[ ] d) Se requiere un tercer nodo obligatorio
-
-**12.** En una topología Multi-Maestro:
-
-[ ] a) Solo un nodo puede recibir consultas de lectura
-[ ] b) Varios nodos pueden escribir y se sincronizan entre sí
-[ ] c) Es idéntica a Maestro-Esclavo
-[ ] d) No es compatible con PostgreSQL
-
-**13.** En la replicación **asíncrona**, el maestro:
-
-[ ] a) Espera siempre el acuse de recibo del esclavo antes del COMMIT
-[ ] b) No espera el acuse de recibo del esclavo
-[ ] c) Bloquea todas las escrituras hasta sincronizar
-[ ] d) Nunca permite pérdida de datos
-
-**14.** ¿Cuál es la principal ventaja de la replicación **síncrona**?
-
-[ ] a) Máximo rendimiento de escritura
-[ ] b) Menor uso de red
-[ ] c) Consistencia absoluta: los datos están 100% sincronizados
-[ ] d) No requiere configuración de red
-
-**15.** ¿Cuál es el principal riesgo de la replicación **síncrona**?
-
-[ ] a) Pérdida garantizada de datos
-[ ] b) Depende críticamente de la latencia y estabilidad de la red
-[ ] c) No permite hacer backups
-[ ] d) Es incompatible con Hot Standby
-
-**16.** ¿Desde qué versión de PostgreSQL está disponible el modo síncrono de Streaming Replication?
-
-[ ] a) PostgreSQL 8.4
-[ ] b) PostgreSQL 9.0
-[ ] c) PostgreSQL 9.1
-[ ] d) PostgreSQL 10
-
-**17.** ¿Desde qué versión de PostgreSQL se introdujo Streaming Replication?
-
-[ ] a) PostgreSQL 8.0
-[ ] b) PostgreSQL 9.0
-[ ] c) PostgreSQL 9.5
-[ ] d) PostgreSQL 11
-
-**18.** La técnica de "Archivado Continuo" también se conoce como:
-
-[ ] a) Hot Standby
-[ ] b) WAL Shipping
-[ ] c) Logical Replication
-[ ] d) Multi-Master Sync
-
-**19.** ¿Cuál es el principal inconveniente del Archivado Continuo (WAL Shipping)?
-
-[ ] a) No permite recuperación PITR
-[ ] b) El tiempo de pérdida de datos por rotación y transmisión del fichero
-[ ] c) Requiere replicación lógica obligatoriamente
-[ ] d) No es compatible con Hot Standby
-
-**20.** ¿Cuáles son los dos modos de enviar ficheros WAL en el Archivado Continuo?
-
-[ ] a) Trigger y Vacuum
-[ ] b) Directorio común (WAL Archiving) y a través de la red (Streaming)
-[ ] c) Publish y Subscribe
-[ ] d) Síncrono y Multi-Maestro
-
-**21.** ¿Qué mecanismo de transferencia usa Streaming Replication para enviar los cambios?
-
-[ ] a) Transferencia de ficheros WAL completos una vez rotados
-[ ] b) Transferencia de registros WAL "al vuelo", sin esperar a llenar el bloque
-[ ] c) Copia manual mediante rsync cada 24 horas
-[ ] d) Exportación en formato CSV
-
-**22.** ¿Cuál es el único inconveniente principal de Streaming Replication según el material?
-
-[ ] a) Alto overhead en el maestro
-[ ] b) La estabilidad de la propia red (desincronización)
-[ ] c) No soporta modo asíncrono
-[ ] d) No es compatible con PITR
-
-**23.** Si el esclavo se desconecta y el maestro recicla (sobrescribe) los WAL necesarios, ¿qué sucede?
-
-[ ] a) El esclavo se reconecta automáticamente sin problema
-[ ] b) Es necesario hacer un backup base nuevo y restaurar desde cero
-[ ] c) Los datos se recuperan desde la caché de la aplicación
-[ ] d) PostgreSQL genera los WAL faltantes automáticamente
-
-**24.** ¿Cuál es la "solución óptima" o "combo ganador" para minimizar la ventana de pérdida de datos?
-
-[ ] a) Usar solo Logical Replication
-[ ] b) Combinar Streaming Replication con Archivado Continuo (WAL Shipping)
-[ ] c) Usar solo almacenamiento compartido
-[ ] d) Desactivar el modo Hot Standby
-
-**25.** ¿Qué parámetro se activa en los servidores esclavos para permitir consultas de solo lectura?
-
-[ ] a) Read Only Mode
-[ ] b) Hot Standby
-[ ] c) Cold Backup
-[ ] d) Auto Failover
-
-**26.** El beneficio arquitectónico principal de Hot Standby es:
-
-[ ] a) Permitir escrituras simultáneas en todos los nodos
-[ ] b) El balanceo de carga de consultas (SELECT) liberando al maestro
-[ ] c) Eliminar la necesidad de replicación
-[ ] d) Aumentar el tamaño de los ficheros WAL
-
-**27.** Con Hot Standby, ¿qué tipo de operaciones puede ejecutar la aplicación en los nodos esclavos?
-
-[ ] a) INSERT y DELETE
-[ ] b) Únicamente sentencias SELECT (solo lectura)
-[ ] c) DROP TABLE
-[ ] d) Cualquier operación DML
-
-**28.** ¿En qué versión de PostgreSQL se implementó la Replicación Lógica (Logical Replication)?
-
-[ ] a) PostgreSQL 9.1
-[ ] b) PostgreSQL 9.6
-[ ] c) PostgreSQL 10
-[ ] d) PostgreSQL 13
-
-**29.** La Replicación Lógica identifica los cambios de datos principalmente en función de:
-
-[ ] a) La marca de tiempo (timestamp)
-[ ] b) La identidad del dato (generalmente una Primary Key)
-[ ] c) El tamaño del bloque físico
-[ ] d) El número de conexión activa
-
-**30.** A diferencia de la replicación física, la Replicación Lógica:
-
-[ ] a) Replica bloques byte por byte
-[ ] b) Replica los cambios de una tabla específica (granularidad más fina)
-[ ] c) Solo funciona en el mismo sistema operativo
-[ ] d) No soporta múltiples versiones de PostgreSQL
-
-**31.** El modelo "Publish and Subscribe" en Logical Replication funciona así:
-
-[ ] a) Los publishers extraen datos de los subscribers
-[ ] b) Los suscriptores extraen datos únicamente de las publicaciones a las que están vinculados
-[ ] c) No requiere ningún tipo de suscripción
-[ ] d) Solo permite un único suscriptor por publicación
-
-**32.** ¿Cómo se garantiza la coherencia en la Replicación Lógica?
-
-[ ] a) Aplicando los cambios en orden aleatorio
-[ ] b) El suscriptor aplica los datos en el mismo orden que el editor (publisher)
-[ ] c) Ignorando el orden de las transacciones
-[ ] d) Usando únicamente triggers externos
-
-**33.** ¿Cuál de las siguientes NO es una ventaja de la Replicación Lógica?
-
-[ ] a) Replicar entre diferentes versiones principales de PostgreSQL
-[ ] b) Replicar entre distintas plataformas (Linux a Windows)
-[ ] c) Requiere versiones y sistemas operativos idénticos
-[ ] d) Consolidar múltiples bases de datos en una sola
-
-**34.** En la Matriz Física vs. Lógica, ¿cuál es la granularidad de la replicación **física**?
-
-[ ] a) Nivel de fila individual
-[ ] b) Toda la instancia completa de base de datos
-[ ] c) Solo el esquema, sin datos
-[ ] d) Solo índices
-
-**35.** ¿Cuál herramienta externa gratuita está especializada en topologías Multi-Maestro?
-
-[ ] a) Slony
-[ ] b) Bucardo
-[ ] c) pgpool
-[ ] d) Patroni
-
-**36.** ¿Cuál herramienta externa gratuita está optimizada para arquitecturas Maestro-Esclavo basadas en triggers?
-
-[ ] a) Bucardo
-[ ] b) Slony
-[ ] c) WAL-G
-[ ] d) Barman
-
-**37.** La replicación basada en Triggers tiene como ventaja principal:
-
-[ ] a) Ser más rápida que el WAL en todos los casos
-[ ] b) Permitir seleccionar un subconjunto de una o varias tablas para replicar
-[ ] c) No requerir conexión de red
-[ ] d) Ser el método nativo recomendado desde PG 10
-
-**38.** ¿Cuál de las siguientes opciones corresponde a las técnicas "nativas" del ecosistema de PostgreSQL (según el manual técnico)?
-
-[ ] a) Slony, Bucardo y pgAdmin
-[ ] b) WAL Archiving/Shipping, Streaming Replication y Logical Replication
-[ ] c) MySQL Replication y Oracle Data Guard
-[ ] d) Backup manual y restauración por CSV
-
-**39.** ¿Cuál es la consecuencia final del "ciclo fatal" de desincronización de red descrito en el manual técnico?
-
-[ ] a) El esclavo se actualiza automáticamente sin intervención
-[ ] b) Se requiere un costoso reinicio creando un backup base desde cero
-[ ] c) El maestro deja de aceptar escrituras
-[ ] d) Se activa automáticamente el modo Multi-Maestro
-
-**40.** Con la arquitectura combinada (Streaming + Archivado Continuo), si la red cae temporalmente:
-
-[ ] a) El esclavo pierde toda la información de forma irreversible
-[ ] b) El esclavo recupera los WAL faltantes del archivo histórico al reconectarse
-[ ] c) Es obligatorio reinstalar PostgreSQL
-[ ] d) Se pierde automáticamente la configuración de Hot Standby
-
----
-
-## 🔑 Hoja de respuestas
-
-| # | Resp. | # | Resp. | # | Resp. | # | Resp. |
+| # | R | # | R | # | R | # | R |
 |---|---|---|---|---|---|---|---|
-| 1 | b | 11 | b | 21 | b | 31 | b |
-| 2 | c | 12 | b | 22 | b | 32 | b |
-| 3 | b | 13 | b | 23 | b | 33 | c |
-| 4 | c | 14 | c | 24 | b | 34 | b |
-| 5 | a | 15 | b | 25 | b | 35 | b |
-| 6 | b | 16 | c | 26 | b | 36 | b |
-| 7 | c | 17 | b | 27 | b | 37 | b |
-| 8 | b | 18 | b | 28 | c | 38 | b |
-| 9 | b | 19 | b | 29 | b | 39 | b |
-| 10 | b | 20 | b | 30 | b | 40 | b |
+| 1 | B | 11 | B | 21 | B | 31 | B |
+| 2 | C | 12 | B | 22 | B | 32 | B |
+| 3 | B | 13 | B | 23 | B | 33 | C |
+| 4 | C | 14 | C | 24 | B | 34 | B |
+| 5 | A | 15 | B | 25 | B | 35 | B |
+| 6 | B | 16 | C | 26 | B | 36 | B |
+| 7 | C | 17 | B | 27 | B | 37 | B |
+| 8 | B | 18 | B | 28 | C | 38 | B |
+| 9 | B | 19 | B | 29 | B | 39 | B |
+| 10 | B | 20 | B | 30 | B | 40 | B |
 
----
-
-### 📊 Escala de resultados sugerida
-
-| Aciertos (de 40) | Nivel |
-|---|---|
-| 36 – 40 | 🏆 Dominio experto |
-| 28 – 35 | ✅ Aprobado con buen manejo |
-| 20 – 27 | ⚠️ Requiere repaso de secciones específicas |
-| < 20 | 🔁 Se recomienda repasar todo el material antes de continuar |
+**Escala de resultados:** 36–40 🏆 Dominio experto · 28–35 ✅ Aprobado · 20–27 ⚠️ Repasar secciones · <20 🔁 Repasar todo el material.
 
 ---
 
