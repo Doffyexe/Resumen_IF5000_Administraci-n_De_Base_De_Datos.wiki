@@ -272,7 +272,7 @@ ya rotados.                  sin esperar a llenar          granulares, basados
 **7. El proceso de reparación automática de inconsistencias tras una caída súbita del servidor se denomina:**
 - [ ] A) ROLLBACK
 - [ ] B) VACUUM
-- [ ] C) REDO (recuperación progresiva)
+- [ ] C) REDO 
 - [ ] D) CHECKPOINT forzado
 
 **8. ¿Para qué sirve el archivado de ficheros WAL, además de servir de base para la replicación?**
