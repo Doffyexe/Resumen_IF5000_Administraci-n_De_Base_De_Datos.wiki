@@ -277,7 +277,7 @@ ya rotados.                  sin esperar a llenar          granulares, basados
 
 **8. ¿Para qué sirve el archivado de ficheros WAL, además de servir de base para la replicación?**
 - [ ] A) Para comprimir la base de datos
-- [ ] B) Para PITR (Point in Time Recovery)
+- [ ] B) Para PITR 
 - [ ] C) Para generar reportes analíticos
 - [ ] D) Para indexar tablas automáticamente
 
@@ -289,7 +289,7 @@ ya rotados.                  sin esperar a llenar          granulares, basados
 
 **10. ¿Cuál es el "estándar de la industria" para lograr redundancia operativa según el material?**
 - [ ] A) Almacenamiento compartido únicamente
-- [ ] B) Replicación (transmisión de operaciones DML)
+- [ ] B) Replicación 
 - [ ] C) Copias de seguridad manuales diarias
 - [ ] D) Uso exclusivo de RAID en disco
 
