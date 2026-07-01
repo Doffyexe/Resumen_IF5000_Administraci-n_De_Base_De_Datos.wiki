@@ -247,7 +247,7 @@ ya rotados.                  sin esperar a llenar          granulares, basados
 
 **3. ¿Qué significa DML?**
 - [ ] A) Data Management Language
-- [ ] B) Data Manipulation Language / Lenguaje de Manipulación de Datos
+- [ ] B) Data Manipulation Language 
 - [ ] C) Database Master Log
 - [ ] D) Direct Memory Load
 
