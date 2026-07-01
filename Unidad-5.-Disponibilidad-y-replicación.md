@@ -295,7 +295,7 @@ ya rotados.                  sin esperar a llenar          granulares, basados
 
 **11. En una topología Maestro–Esclavo:**
 - [ ] A) Todos los nodos pueden escribir simultáneamente
-- [ ] B) Solo el nodo maestro procesa escrituras; el esclavo replica
+- [ ] B) Solo el nodo maestro procesa escrituras
 - [ ] C) No existe redundancia de datos
 - [ ] D) Se requiere un tercer nodo obligatorio
 
@@ -349,7 +349,7 @@ ya rotados.                  sin esperar a llenar          granulares, basados
 
 **20. ¿Cuáles son los dos modos de enviar ficheros WAL en el Archivado Continuo?**
 - [ ] A) Trigger y Vacuum
-- [ ] B) Directorio común (WAL Archiving) y a través de la red (Streaming)
+- [ ] B) Directorio común  y a través de la red 
 - [ ] C) Publish y Subscribe
 - [ ] D) Síncrono y Multi-Maestro
 
@@ -361,7 +361,7 @@ ya rotados.                  sin esperar a llenar          granulares, basados
 
 **22. ¿Cuál es el único inconveniente principal de Streaming Replication según el material?**
 - [ ] A) Alto overhead en el maestro
-- [ ] B) La estabilidad de la propia red (desincronización)
+- [ ] B) La estabilidad de la propia red 
 - [ ] C) No soporta modo asíncrono
 - [ ] D) No es compatible con PITR
 
@@ -385,13 +385,13 @@ ya rotados.                  sin esperar a llenar          granulares, basados
 
 **26. El beneficio arquitectónico principal de Hot Standby es:**
 - [ ] A) Permitir escrituras simultáneas en todos los nodos
-- [ ] B) El balanceo de carga de consultas (SELECT) liberando al maestro
+- [ ] B) El balanceo de carga de consultas liberando al maestro
 - [ ] C) Eliminar la necesidad de replicación
 - [ ] D) Aumentar el tamaño de los ficheros WAL
 
 **27. Con Hot Standby, ¿qué tipo de operaciones puede ejecutar la aplicación en los nodos esclavos?**
 - [ ] A) INSERT y DELETE
-- [ ] B) Únicamente sentencias SELECT (solo lectura)
+- [ ] B) SELECT 
 - [ ] C) DROP TABLE
 - [ ] D) Cualquier operación DML
 
@@ -402,8 +402,8 @@ ya rotados.                  sin esperar a llenar          granulares, basados
 - [ ] D) PostgreSQL 13
 
 **29. La Replicación Lógica identifica los cambios de datos principalmente en función de:**
-- [ ] A) La marca de tiempo (timestamp)
-- [ ] B) La identidad del dato (generalmente una Primary Key)
+- [ ] A) La marca de tiempo
+- [ ] B) La identidad del dato 
 - [ ] C) El tamaño del bloque físico
 - [ ] D) El número de conexión activa
 
@@ -421,7 +421,7 @@ ya rotados.                  sin esperar a llenar          granulares, basados
 
 **32. ¿Cómo se garantiza la coherencia en la Replicación Lógica?**
 - [ ] A) Aplicando los cambios en orden aleatorio
-- [ ] B) El suscriptor aplica los datos en el mismo orden que el editor (publisher)
+- [ ] B) El suscriptor aplica los datos en el mismo orden que el editor 
 - [ ] C) Ignorando el orden de las transacciones
 - [ ] D) Usando únicamente triggers externos
 
